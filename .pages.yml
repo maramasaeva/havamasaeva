@@ -1,0 +1,110 @@
+# Configuration for Pages CMS (https://pagescms.org): a simple web editor for content.json.
+# Hava logs in with GitHub, edits the forms below, presses Save, and the site updates by itself.
+
+media:
+  - name: images
+    label: Images
+    input: assets
+    output: assets
+    categories: [image]
+
+content:
+  - name: writing
+    label: Writing
+    type: file
+    path: content/writing.json
+    format: json
+    fields:
+      - name: writing
+        label: Articles and interviews
+        description: Newest at the top. Items with the same outlet are shown together under the outlet name.
+        type: object
+        list: true
+        fields:
+          - { name: outlet, label: Outlet, type: string, description: "For example: Rephrase, Talking Shorts, FilmFix Magazine" }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: description, label: Short description, type: string }
+          - { name: year, label: Year, type: string }
+          - { name: language, label: Language, type: string, description: "English or Dutch" }
+          - { name: url, label: Link to the text, type: string, required: true }
+
+  - name: programming
+    label: Programming
+    type: file
+    path: content/programming.json
+    format: json
+    fields:
+      - name: programming
+        label: Programmes and screenings
+        description: Newest at the top. Items with the same year are shown together under that year.
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Year, type: string, required: true }
+          - { name: date, label: Date, type: string, description: "For example: February 22, or Special programme, March" }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - { name: url, label: Link (optional), type: string }
+      - { name: programming_note, label: Note under the list, type: string }
+
+  - name: photography
+    label: Photography
+    type: file
+    path: content/photography.json
+    format: json
+    fields:
+      - name: photography
+        label: Photo series
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Short name (no spaces), type: string, required: true }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: image, label: Cover photograph, type: image, options: { media: images } }
+          - { name: alt, label: Description of the photograph (for screen readers), type: string }
+          - { name: url, label: Link to the full series, type: string }
+
+  - name: about
+    label: About
+    type: file
+    path: content/about.json
+    format: json
+    fields:
+      - { name: paragraphs, label: Paragraphs, type: text, list: true }
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text, type: string }
+          - { name: url, label: Link, type: string }
+
+  - name: contact
+    label: Contact
+    type: file
+    path: content/contact.json
+    format: json
+    fields:
+      - { name: email, label: Email address, type: string }
+      - { name: email_label, label: Text of the email link, type: string }
+      - name: links
+        label: Other links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text, type: string }
+          - { name: url, label: Link, type: string }
+
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.json
+    format: json
+    fields:
+      - { name: line1, label: First line, type: string }
+      - { name: line2, label: Second line, type: string }
+      - { name: image, label: Big photograph, type: image, options: { media: images } }
+      - { name: caption_title, label: Caption, type: string }
+      - { name: caption_subtitle, label: Caption (second line), type: string }
+      - { name: caption_link_text, label: Caption link text, type: string }
+      - { name: caption_link, label: Caption link, type: string }

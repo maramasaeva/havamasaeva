@@ -1,0 +1,136 @@
+/* Fonts: Tinos (Apache 2.0), EB Garamond, Libre Baskerville, Libre Caslon Text (SIL OFL), self-hosted. */
+@font-face{font-family:'Tinos';src:url('assets/fonts/tinos-latin-ext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Tinos';src:url('assets/fonts/tinos-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';src:url('assets/fonts/garamond-latin-ext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';src:url('assets/fonts/garamond-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Baskerville';src:url('assets/fonts/baskerville-latin-ext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Baskerville';src:url('assets/fonts/baskerville-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Libre Caslon Text';src:url('assets/fonts/caslon-latin-ext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Libre Caslon Text';src:url('assets/fonts/caslon-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+/* ---------- Typeface ----------
+   To change the typeface of the whole site, change --font below (or pick one with the
+   "Typeface" buttons in the footer while the site is a draft).
+   Sizes are in rem, so each typeface sets its own base size to look equally big. */
+:root{--font:'Times New Roman',Times,'Tinos',serif}
+html{font-size:16px}
+html[data-font="times"]{--font:'Times New Roman',Times,'Tinos',serif;font-size:16px}
+html[data-font="garamond"]{--font:'EB Garamond','Garamond',serif;font-size:17.5px}
+html[data-font="baskerville"]{--font:'Libre Baskerville','Baskerville',serif;font-size:14.5px}
+html[data-font="caslon"]{--font:'Libre Caslon Text','Caslon',serif;font-size:15px}
+
+/* ---------- Base ---------- */
+:root{color-scheme:dark;--white:#f4f4f0;--muted:#a9a9a4;--soft:#e0e0db}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0}
+body{background:#080808;color:var(--white);font-family:var(--font);font-weight:400;font-synthesis:none;line-height:1.3;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+p,h1,h2,figure{margin:0}
+a:hover,button:hover{color:#fff}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.noscript{position:fixed;inset:0;padding:70px 20px;font-size:1.1rem;background:#080808;z-index:10}
+
+/* ---------- Background image ---------- */
+.stage{position:fixed;inset:0;z-index:-2;background:#080808}
+.stage>img{width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 22%,transparent 68%,rgba(0,0,0,.5));transition:background .2s}
+.stage:after{position:absolute;inset:0;content:'';background:#000;opacity:0;transition:opacity .2s}
+body[data-view="writing"] .stage:after,body[data-view="programming"] .stage:after,body[data-view="about"] .stage:after,body[data-view="contact"] .stage:after{opacity:.86}
+body[data-view="photography"] .stage>img{visibility:hidden}
+.skip{position:fixed;top:-60px;left:8px;z-index:5;padding:10px;background:#000}
+.skip:focus{top:50px}
+
+/* ---------- Navigation ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:3;padding:9px 10px}
+nav{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;font-size:1.1rem;line-height:1.1}
+nav a{white-space:nowrap;text-shadow:0 1px 6px #0006;color:#ffffffb0;transition:color .15s}
+nav a[aria-current="page"],nav .home-link{color:var(--white)}
+nav a:hover{color:#fff;text-decoration:none}
+main{position:absolute;inset:0}
+main:focus{outline:0}
+.view{position:absolute;inset:0}
+
+/* ---------- Home ---------- */
+.home-description{position:absolute;left:10px;bottom:46px;font-size:1.15rem;line-height:1.2;text-shadow:0 1px 6px #0009}
+.home-caption{position:absolute;right:12px;bottom:46px;display:flex;flex-direction:column;text-align:right;font-size:.8rem;line-height:1.45;text-shadow:0 1px 4px #000}
+.home-caption:hover{text-decoration:none}
+.home-caption .caption-link{margin-top:6px;font-size:.9rem}
+.home-caption:hover .caption-link{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Text pages (writing, programming, about, contact) ---------- */
+.text-view{padding:70px 12px 80px;overflow-y:auto;scrollbar-width:thin}
+.section-label{font-size:.85rem;font-weight:400;line-height:1.2;color:var(--muted);margin-bottom:26px;letter-spacing:.02em}
+.index-list{max-width:760px}
+.group-label{font-size:.85rem;color:var(--muted);margin:34px 0 14px;padding-top:0}
+.group-label:first-child{margin-top:0}
+.entry{display:block;width:fit-content;max-width:100%;margin-bottom:22px}
+.entry h2{font-size:1.35rem;font-weight:400;line-height:1.15}
+.entry p{font-size:.95rem;line-height:1.5;margin-top:3px;color:var(--soft);max-width:560px}
+.entry .meta{color:var(--muted);margin-top:2px;font-size:.8rem}
+.entry:hover{text-decoration:none}
+.entry:hover h2{text-decoration:underline;text-underline-offset:3px}
+.note{margin-top:34px;font-size:.8rem;color:var(--muted)}
+
+.bio{max-width:520px;font-size:1.1rem;line-height:1.5}
+.bio p{margin-bottom:20px}
+.bio>a{display:inline-block;margin-right:24px;text-decoration:underline;text-underline-offset:4px}
+.contact-list{display:flex;flex-direction:column;gap:20px;align-items:start;font-size:1.35rem;line-height:1.15}
+
+/* ---------- Photography ---------- */
+.photo-view{padding:70px 12px 60px}
+.series-list{position:absolute;left:12px;top:108px;z-index:1;display:flex;flex-direction:column;align-items:start;gap:14px}
+.series-list button{font-size:1.05rem;line-height:1.1;color:#92928f}
+.series-list button.selected,.series-list button:hover{color:var(--white)}
+.photograph{position:absolute;left:31%;right:12%;top:50px;bottom:65px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.photograph img{max-height:calc(100% - 30px);max-width:100%;width:auto;height:auto;object-fit:contain}
+.photograph figcaption{display:flex;justify-content:space-between;gap:50px;max-width:100%;margin-top:12px;font-size:.8rem;line-height:1.3;color:#bbb}
+.photo-controls{position:absolute;bottom:14px;right:12px;display:flex;align-items:baseline;gap:22px;font-size:1rem;z-index:4}
+.photo-controls>span{font-size:.8rem;color:#aaa}
+
+/* ---------- Footer ---------- */
+footer{position:fixed;left:0;right:0;bottom:0;padding:26px 12px 9px 10px;display:flex;align-items:baseline;gap:20px;font-size:1rem;line-height:1;z-index:3;text-shadow:0 1px 6px #0007}
+#footer-credit{font-size:.8rem}
+#draft-mark{margin-left:auto;font-size:.75rem;opacity:.65}
+body[data-view="home"] #footer-credit{display:none}
+body[data-view="photography"] #draft-mark,body[data-view="photography"] .font-picker{display:none}
+body[data-view="writing"] footer,body[data-view="programming"] footer,body[data-view="about"] footer,body[data-view="contact"] footer{background:linear-gradient(transparent,#000 55%)}
+/* Typeface preview buttons: delete the #font-picker element in index.html once a typeface is chosen. */
+.font-picker{display:flex;gap:12px;align-items:baseline;font-size:.8rem;margin-left:auto;opacity:.85}
+.font-picker+#draft-mark{margin-left:0}
+.font-picker-label{color:var(--muted)}
+.font-picker button{color:#ffffff99}
+.font-picker button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+@media(min-width:1800px){html{font-size:18px}html[data-font="garamond"]{font-size:20px}html[data-font="baskerville"]{font-size:16.5px}html[data-font="caslon"]{font-size:17px}}
+@media(max-width:700px){
+nav{gap:6px 16px;font-size:1rem}
+nav .home-link{width:100%;margin-bottom:2px}
+header{padding-top:12px}
+.stage>img{object-position:49% center}
+.home-description{font-size:1.05rem;bottom:120px;max-width:260px}
+.home-caption{left:10px;right:auto;bottom:62px;text-align:left;font-size:.75rem;line-height:1.35}
+.home-caption .caption-link{font-size:.85rem;margin-top:5px}
+.text-view{padding-top:96px;padding-right:20px}
+.entry{margin-bottom:24px}
+.entry h2{font-size:1.25rem}
+.entry p{font-size:.9rem;max-width:340px}
+.bio{font-size:1rem}
+.contact-list{font-size:1.25rem}
+.photo-view{padding-top:96px}
+.series-list{top:130px;gap:12px}
+.series-list button{font-size:.95rem}
+.photograph{left:36%;right:8px;top:100px;bottom:80px}
+.photograph img{max-height:calc(100% - 50px)}
+.photograph figcaption{flex-direction:column;gap:6px;font-size:.75rem;align-self:start}
+.photo-controls{bottom:16px;gap:16px}
+footer{padding-bottom:14px;flex-wrap:wrap;gap:8px 16px;font-size:.9rem}
+#footer-credit{font-size:.75rem}
+.font-picker{margin-left:0;flex-basis:100%;order:3;gap:10px;font-size:.75rem}
+}
+@media(max-width:370px){nav{gap:6px 12px;font-size:.95rem}.series-list button{font-size:.85rem}.photograph{left:38%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

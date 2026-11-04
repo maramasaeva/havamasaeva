@@ -1,0 +1,39 @@
+{
+  "photography": [
+    {
+      "id": "people",
+      "title": "People",
+      "image": "assets/people.jpg",
+      "alt": "Portrait photograph from Hava Masaeva’s People series",
+      "url": "https://havamasaeva.myportfolio.com/antwerp"
+    },
+    {
+      "id": "summer-digital",
+      "title": "Summer snapshots I",
+      "image": "assets/summer-digital.jpg",
+      "alt": "An old public telephone beside a sunlit yellow building in Italy",
+      "url": "https://havamasaeva.myportfolio.com/italy-on-digital"
+    },
+    {
+      "id": "observations",
+      "title": "Observations",
+      "image": "assets/observations.jpg",
+      "alt": "An orange curtain hanging beneath an industrial steel structure",
+      "url": "https://havamasaeva.myportfolio.com/observations"
+    },
+    {
+      "id": "summer-film",
+      "title": "Summer snapshots II",
+      "image": "assets/summer-film.jpg",
+      "alt": "Photograph from Hava Masaeva’s Summer snapshots II series",
+      "url": "https://havamasaeva.myportfolio.com/italy-on-film"
+    },
+    {
+      "id": "outdoors",
+      "title": "Outdoors",
+      "image": "assets/outdoors.jpg",
+      "alt": "A cyclist and motorcyclist passing on a road below a rocky green hillside",
+      "url": "https://havamasaeva.myportfolio.com/alps"
+    }
+  ]
+}
