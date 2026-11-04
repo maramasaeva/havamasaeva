@@ -43,20 +43,78 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && location.hash !== '#home') location.hash = 'home';
 });
 
-/* ---------- Typeface preview (draft only) ---------- */
-const fonts = ['times', 'garamond', 'baskerville', 'caslon'];
-function setFont(name) {
-  if (!fonts.includes(name)) name = 'times';
-  document.documentElement.dataset.font = name;
-  document.querySelectorAll('[data-font]').forEach(button => {
-    if (button.tagName === 'BUTTON') button.setAttribute('aria-pressed', String(button.dataset.font === name));
-  });
-  try { localStorage.setItem('font', name); } catch (e) { /* private mode: ignore */ }
+/* ---------- Typeface preview (draft only) ----------
+   size = base font size in px, so that every typeface looks about equally big. */
+const fonts = [
+  ['Serif — classic', [
+    ['georgia', 'Georgia', "Georgia, serif", 15.5],
+    ['baskerville-mac', 'Baskerville', "Baskerville, 'Baskerville Old Face', serif", 16],
+    ['palatino', 'Palatino', "Palatino, 'Palatino Linotype', 'Book Antiqua', serif", 16],
+    ['hoefler', 'Hoefler Text', "'Hoefler Text', serif", 16.5],
+    ['iowan', 'Iowan Old Style', "'Iowan Old Style', serif", 15.5],
+    ['charter', 'Charter', "Charter, 'Bitstream Charter', serif", 15.5],
+    ['cochin', 'Cochin', "Cochin, serif", 17],
+    ['big-caslon', 'Big Caslon', "'Big Caslon', serif", 15.5]]],
+  ['Serif — Garamond, Caslon, Baskerville', [
+    ['eb-garamond', 'EB Garamond', "'EB Garamond', serif", 17.5],
+    ['cormorant', 'Cormorant Garamond', "'Cormorant Garamond', serif", 18.5],
+    ['caslon', 'Libre Caslon Text', "'Libre Caslon Text', serif", 15],
+    ['baskerville', 'Libre Baskerville', "'Libre Baskerville', serif", 14.5]]],
+  ['Serif — modern', [
+    ['newsreader', 'Newsreader', "Newsreader, serif", 16.5],
+    ['source-serif', 'Source Serif 4', "'Source Serif 4', serif", 15.5],
+    ['crimson', 'Crimson Pro', "'Crimson Pro', serif", 17.5],
+    ['lora', 'Lora', "Lora, serif", 15.5],
+    ['spectral', 'Spectral', "Spectral, serif", 16],
+    ['plex-serif', 'IBM Plex Serif', "'IBM Plex Serif', serif", 15]]],
+  ['Serif — more character', [
+    ['fraunces', 'Fraunces', "Fraunces, serif", 15.5],
+    ['instrument', 'Instrument Serif', "'Instrument Serif', serif", 18],
+    ['playfair', 'Playfair Display', "'Playfair Display', serif", 15],
+    ['didot', 'Didot', "Didot, serif", 16],
+    ['bodoni', 'Bodoni 72', "'Bodoni 72', serif", 15.5]]],
+  ['Sans-serif', [
+    ['helvetica', 'Helvetica Neue', "'Helvetica Neue', Helvetica, Arial, sans-serif", 15.5],
+    ['inter', 'Inter', "Inter, sans-serif", 15],
+    ['dm-sans', 'DM Sans', "'DM Sans', sans-serif", 15.5],
+    ['work-sans', 'Work Sans', "'Work Sans', sans-serif", 15],
+    ['karla', 'Karla', "Karla, sans-serif", 16],
+    ['plex-sans', 'IBM Plex Sans', "'IBM Plex Sans', sans-serif", 15],
+    ['franklin', 'Libre Franklin', "'Libre Franklin', sans-serif", 15],
+    ['archivo', 'Archivo', "Archivo, sans-serif", 15],
+    ['space-grotesk', 'Space Grotesk', "'Space Grotesk', sans-serif", 15],
+    ['avenir', 'Avenir Next', "'Avenir Next', sans-serif", 15.5],
+    ['optima', 'Optima', "Optima, sans-serif", 16]]]
+];
+const fontList = fonts.flatMap(([, items]) => items);
+const fontSelect = $('#font-select');
+fonts.forEach(([group, items]) => {
+  const optgroup = el('optgroup', { label: group });
+  items.forEach(([id, label]) => optgroup.append(el('option', { value: id, text: label })));
+  fontSelect.append(optgroup);
+});
+function setFont(id) {
+  let index = fontList.findIndex(font => font[0] === id);
+  if (index < 0) index = fontList.findIndex(font => font[0] === 'eb-garamond');
+  const [fontId, , stack, size] = fontList[index];
+  document.documentElement.style.setProperty('--font', stack);
+  document.documentElement.style.fontSize = `${size}px`;
+  fontSelect.value = fontId;
+  $('#font-count').textContent = `${index + 1} / ${fontList.length}`;
+  try { localStorage.setItem('font', fontId); } catch (e) { /* private mode: ignore */ }
 }
-document.querySelectorAll('.font-picker button').forEach(button => button.addEventListener('click', () => setFont(button.dataset.font)));
+const stepFont = step => setFont(fontList[(fontList.findIndex(font => font[0] === fontSelect.value) + step + fontList.length) % fontList.length][0]);
+fontSelect.addEventListener('change', () => setFont(fontSelect.value));
+$('#font-prev').addEventListener('click', () => stepFont(-1));
+$('#font-next').addEventListener('click', () => stepFont(1));
+document.addEventListener('keydown', event => {
+  if (event.target === fontSelect || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.key === '[') stepFont(-1);
+  if (event.key === ']') stepFont(1);
+});
 let savedFont = null;
 try { savedFont = localStorage.getItem('font'); } catch (e) { /* ignore */ }
-setFont(new URLSearchParams(location.search).get('font') || savedFont || 'times');
+setFont(new URLSearchParams(location.search).get('font') || savedFont);
 
 /* ---------- Content ---------- */
 function renderHome(home) {

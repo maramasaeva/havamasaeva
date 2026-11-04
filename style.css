@@ -1,23 +1,9 @@
-/* Fonts: Tinos (Apache 2.0), EB Garamond, Libre Baskerville, Libre Caslon Text (SIL OFL), self-hosted. */
-@font-face{font-family:'Tinos';src:url('assets/fonts/tinos-latin-ext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Tinos';src:url('assets/fonts/tinos-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'EB Garamond';src:url('assets/fonts/garamond-latin-ext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'EB Garamond';src:url('assets/fonts/garamond-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Libre Baskerville';src:url('assets/fonts/baskerville-latin-ext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Libre Baskerville';src:url('assets/fonts/baskerville-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Libre Caslon Text';src:url('assets/fonts/caslon-latin-ext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Libre Caslon Text';src:url('assets/fonts/caslon-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 /* ---------- Typeface ----------
-   To change the typeface of the whole site, change --font below (or pick one with the
-   "Typeface" buttons in the footer while the site is a draft).
-   Sizes are in rem, so each typeface sets its own base size to look equally big. */
-:root{--font:'Times New Roman',Times,'Tinos',serif}
-html{font-size:16px}
-html[data-font="times"]{--font:'Times New Roman',Times,'Tinos',serif;font-size:16px}
-html[data-font="garamond"]{--font:'EB Garamond','Garamond',serif;font-size:17.5px}
-html[data-font="baskerville"]{--font:'Libre Baskerville','Baskerville',serif;font-size:14.5px}
-html[data-font="caslon"]{--font:'Libre Caslon Text','Caslon',serif;font-size:15px}
+   The typeface and its base size are set by the picker in script.js (list "fonts").
+   These are the defaults before it runs. */
+:root{--font:'EB Garamond',Garamond,Georgia,serif}
+html{font-size:17.5px}
 
 /* ---------- Base ---------- */
 :root{color-scheme:dark;--white:#f4f4f0;--muted:#a9a9a4;--soft:#e0e0db}
@@ -97,16 +83,15 @@ footer{position:fixed;left:0;right:0;bottom:0;padding:26px 12px 9px 10px;display
 #footer-credit{font-size:.8rem}
 #draft-mark{margin-left:auto;font-size:.75rem;opacity:.65}
 body[data-view="home"] #footer-credit{display:none}
-body[data-view="photography"] #draft-mark,body[data-view="photography"] .font-picker{display:none}
+body[data-view="photography"] #draft-mark{display:none}
 body[data-view="writing"] footer,body[data-view="programming"] footer,body[data-view="about"] footer,body[data-view="contact"] footer{background:linear-gradient(transparent,#000 55%)}
-/* Typeface preview buttons: delete the #font-picker element in index.html once a typeface is chosen. */
-.font-picker{display:flex;gap:12px;align-items:baseline;font-size:.8rem;margin-left:auto;opacity:.85}
-.font-picker+#draft-mark{margin-left:0}
-.font-picker-label{color:var(--muted)}
-.font-picker button{color:#ffffff99}
-.font-picker button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underline-offset:3px}
-
-@media(min-width:1800px){html{font-size:18px}html[data-font="garamond"]{font-size:20px}html[data-font="baskerville"]{font-size:16.5px}html[data-font="caslon"]{font-size:17px}}
+/* Typeface preview picker (draft only): delete the #font-picker element in index.html once a typeface is chosen. */
+.font-picker{position:fixed;top:8px;right:12px;z-index:4;display:flex;gap:10px;align-items:baseline;font-size:.8rem;font-family:system-ui,-apple-system,Helvetica,Arial,sans-serif;text-shadow:0 1px 6px #0007}
+.font-picker button{font-size:1.2rem;line-height:1;color:#ffffffcc;padding:0 4px}
+.font-picker select{font:inherit;color:#fff;background:#000a;border:1px solid #ffffff44;padding:3px 6px;max-width:210px}
+.font-picker select option,.font-picker select optgroup{color:#000;background:#fff}
+#font-count{color:#ffffff99;font-size:.75rem;min-width:3.2em}
+@media(min-width:1800px){html{zoom:1.12}}
 @media(max-width:700px){
 nav{gap:6px 16px;font-size:1rem}
 nav .home-link{width:100%;margin-bottom:2px}
@@ -130,7 +115,7 @@ header{padding-top:12px}
 .photo-controls{bottom:16px;gap:16px}
 footer{padding-bottom:14px;flex-wrap:wrap;gap:8px 16px;font-size:.9rem}
 #footer-credit{font-size:.75rem}
-.font-picker{margin-left:0;flex-basis:100%;order:3;gap:10px;font-size:.75rem}
+.font-picker{top:auto;bottom:40px;right:10px}
 }
 @media(max-width:370px){nav{gap:6px 12px;font-size:.95rem}.series-list button{font-size:.85rem}.photograph{left:38%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
