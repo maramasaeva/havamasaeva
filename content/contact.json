@@ -1,14 +1,16 @@
 {
   "email": "havamasaeva02@gmail.com",
-  "email_label": "Send a message",
+  "email_label": "send me an e-mail",
   "links": [
     {
-      "label": "Instagram — @havamsv",
+      "label": "instagram",
       "url": "https://www.instagram.com/havamsv/"
     },
     {
-      "label": "LinkedIn",
+      "label": "linkedin",
       "url": "https://nl.linkedin.com/in/hava-masaeva-97ab39269/en"
     }
-  ]
+  ],
+  "image": "assets/hava-masaeva.jpg",
+  "image_alt": "Portrait of Hava Masaeva"
 }

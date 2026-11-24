@@ -3,37 +3,129 @@
     {
       "id": "people",
       "title": "People",
-      "image": "assets/people.jpg",
-      "alt": "Portrait photograph from Hava Masaeva’s People series",
-      "url": "https://havamasaeva.myportfolio.com/antwerp"
+      "images": [
+        "assets/photography/people/01.jpg",
+        "assets/photography/people/02.jpg",
+        "assets/photography/people/03.jpg",
+        "assets/photography/people/04.jpg",
+        "assets/photography/people/05.jpg",
+        "assets/photography/people/06.jpg",
+        "assets/photography/people/07.jpg",
+        "assets/photography/people/08.jpg",
+        "assets/photography/people/09.jpg",
+        "assets/photography/people/10.jpg",
+        "assets/photography/people/11.jpg",
+        "assets/photography/people/12.jpg",
+        "assets/photography/people/13.jpg",
+        "assets/photography/people/14.jpg",
+        "assets/photography/people/15.jpg",
+        "assets/photography/people/16.jpg",
+        "assets/photography/people/17.jpg",
+        "assets/photography/people/18.jpg",
+        "assets/photography/people/19.jpg",
+        "assets/photography/people/20.jpg",
+        "assets/photography/people/21.jpg",
+        "assets/photography/people/22.jpg",
+        "assets/photography/people/23.jpg",
+        "assets/photography/people/24.jpg",
+        "assets/photography/people/25.jpg",
+        "assets/photography/people/26.jpg",
+        "assets/photography/people/27.jpg",
+        "assets/photography/people/28.jpg"
+      ]
     },
     {
       "id": "summer-digital",
       "title": "Summer snapshots I",
-      "image": "assets/summer-digital.jpg",
-      "alt": "An old public telephone beside a sunlit yellow building in Italy",
-      "url": "https://havamasaeva.myportfolio.com/italy-on-digital"
+      "images": [
+        "assets/photography/summer-digital/01.jpg",
+        "assets/photography/summer-digital/02.jpg",
+        "assets/photography/summer-digital/03.jpg",
+        "assets/photography/summer-digital/04.jpg",
+        "assets/photography/summer-digital/05.jpg",
+        "assets/photography/summer-digital/06.jpg",
+        "assets/photography/summer-digital/07.jpg",
+        "assets/photography/summer-digital/08.jpg",
+        "assets/photography/summer-digital/09.jpg",
+        "assets/photography/summer-digital/10.jpg",
+        "assets/photography/summer-digital/11.jpg",
+        "assets/photography/summer-digital/12.jpg",
+        "assets/photography/summer-digital/13.jpg",
+        "assets/photography/summer-digital/14.jpg",
+        "assets/photography/summer-digital/15.jpg",
+        "assets/photography/summer-digital/16.jpg",
+        "assets/photography/summer-digital/17.jpg",
+        "assets/photography/summer-digital/18.jpg",
+        "assets/photography/summer-digital/19.jpg"
+      ]
     },
     {
       "id": "observations",
       "title": "Observations",
-      "image": "assets/observations.jpg",
-      "alt": "An orange curtain hanging beneath an industrial steel structure",
-      "url": "https://havamasaeva.myportfolio.com/observations"
+      "images": [
+        "assets/photography/observations/01.jpg",
+        "assets/photography/observations/02.jpg",
+        "assets/photography/observations/03.jpg",
+        "assets/photography/observations/04.jpg",
+        "assets/photography/observations/05.jpg",
+        "assets/photography/observations/06.jpg",
+        "assets/photography/observations/07.jpg",
+        "assets/photography/observations/08.jpg",
+        "assets/photography/observations/09.jpg",
+        "assets/photography/observations/10.jpg",
+        "assets/photography/observations/11.jpg",
+        "assets/photography/observations/12.jpg",
+        "assets/photography/observations/13.jpg",
+        "assets/photography/observations/14.jpg",
+        "assets/photography/observations/15.jpg",
+        "assets/photography/observations/16.jpg",
+        "assets/photography/observations/17.jpg",
+        "assets/photography/observations/18.jpg",
+        "assets/photography/observations/19.jpg"
+      ]
     },
     {
       "id": "summer-film",
       "title": "Summer snapshots II",
-      "image": "assets/summer-film.jpg",
-      "alt": "Photograph from Hava Masaeva’s Summer snapshots II series",
-      "url": "https://havamasaeva.myportfolio.com/italy-on-film"
+      "images": [
+        "assets/photography/summer-film/01.jpg",
+        "assets/photography/summer-film/02.jpg",
+        "assets/photography/summer-film/03.jpg",
+        "assets/photography/summer-film/04.jpg",
+        "assets/photography/summer-film/05.jpg",
+        "assets/photography/summer-film/06.jpg",
+        "assets/photography/summer-film/07.jpg",
+        "assets/photography/summer-film/08.jpg",
+        "assets/photography/summer-film/09.jpg",
+        "assets/photography/summer-film/10.jpg",
+        "assets/photography/summer-film/11.jpg",
+        "assets/photography/summer-film/12.jpg",
+        "assets/photography/summer-film/13.jpg",
+        "assets/photography/summer-film/14.jpg",
+        "assets/photography/summer-film/15.jpg",
+        "assets/photography/summer-film/16.jpg",
+        "assets/photography/summer-film/17.jpg",
+        "assets/photography/summer-film/18.jpg"
+      ]
     },
     {
       "id": "outdoors",
       "title": "Outdoors",
-      "image": "assets/outdoors.jpg",
-      "alt": "A cyclist and motorcyclist passing on a road below a rocky green hillside",
-      "url": "https://havamasaeva.myportfolio.com/alps"
+      "images": [
+        "assets/photography/outdoors/01.jpg",
+        "assets/photography/outdoors/02.jpg",
+        "assets/photography/outdoors/03.jpg",
+        "assets/photography/outdoors/04.jpg",
+        "assets/photography/outdoors/05.jpg",
+        "assets/photography/outdoors/06.jpg",
+        "assets/photography/outdoors/07.jpg",
+        "assets/photography/outdoors/08.jpg",
+        "assets/photography/outdoors/09.jpg",
+        "assets/photography/outdoors/10.jpg",
+        "assets/photography/outdoors/11.jpg",
+        "assets/photography/outdoors/12.jpg",
+        "assets/photography/outdoors/13.jpg"
+      ]
     }
   ]
 }

@@ -26,7 +26,8 @@ content:
           - { name: description, label: Short description, type: string }
           - { name: year, label: Year, type: string }
           - { name: language, label: Language, type: string, description: "English or Dutch" }
-          - { name: url, label: Link to the text, type: string, required: true }
+          - { name: print, label: Only in print (no link), type: boolean }
+          - { name: url, label: Link to the text (leave empty for print-only), type: string }
 
   - name: programming
     label: Programming
@@ -60,24 +61,7 @@ content:
         fields:
           - { name: id, label: Short name (no spaces), type: string, required: true }
           - { name: title, label: Title, type: string, required: true }
-          - { name: image, label: Cover photograph, type: image, options: { media: images } }
-          - { name: alt, label: Description of the photograph (for screen readers), type: string }
-          - { name: url, label: Link to the full series, type: string }
-
-  - name: about
-    label: About
-    type: file
-    path: content/about.json
-    format: json
-    fields:
-      - { name: paragraphs, label: Paragraphs, type: text, list: true }
-      - name: links
-        label: Links
-        type: object
-        list: true
-        fields:
-          - { name: label, label: Text, type: string }
-          - { name: url, label: Link, type: string }
+          - { name: images, label: Photographs (in order), type: image, list: true, options: { media: images } }
 
   - name: contact
     label: Contact
@@ -87,6 +71,8 @@ content:
     fields:
       - { name: email, label: Email address, type: string }
       - { name: email_label, label: Text of the email link, type: string }
+      - { name: image, label: Photograph of Hava, type: image, options: { media: images } }
+      - { name: image_alt, label: Description of the photograph (for screen readers), type: string }
       - name: links
         label: Other links
         type: object

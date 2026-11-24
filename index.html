@@ -17,7 +17,6 @@
 <a href="#writing" data-page="writing">Writing</a>
 <a href="#programming" data-page="programming">Programming</a>
 <a href="#photography" data-page="photography">Photography</a>
-<a href="#about" data-page="about">About</a>
 <a href="#contact" data-page="contact">Contact</a>
 </nav>
 </header>
@@ -39,16 +38,12 @@
 <section id="photography" class="view photo-view" aria-labelledby="photography-title" hidden>
 <h1 id="photography-title" class="section-label">Photography</h1>
 <div class="series-list" id="series-list" role="group" aria-label="Choose a photographic series"></div>
-<figure class="photograph"><img id="photo-image" src="" alt=""><figcaption><span id="photo-caption" aria-live="polite"></span><a id="series-link" href="#" target="_blank" rel="noopener noreferrer">View full series</a></figcaption></figure>
-<div class="photo-controls"><button id="previous-photo" aria-label="Previous photographic series">Previous</button><span id="photo-count" aria-live="polite"></span><button id="next-photo" aria-label="Next photographic series">Next</button></div>
-</section>
-<section id="about" class="view text-view" aria-labelledby="about-title" hidden>
-<h1 id="about-title" class="section-label">About</h1>
-<div class="bio" id="about-body"></div>
+<figure class="photograph"><img id="photo-image" src="" alt=""><figcaption><span id="photo-caption" aria-live="polite"></span></figcaption></figure>
+<div class="photo-controls"><button id="previous-photo" aria-label="Previous photograph">Previous</button><span id="photo-count" aria-live="polite"></span><button id="next-photo" aria-label="Next photograph">Next</button></div>
 </section>
 <section id="contact" class="view text-view" aria-labelledby="contact-title" hidden>
 <h1 id="contact-title" class="section-label">Contact</h1>
-<div class="contact-list" id="contact-list"></div>
+<div class="contact-wrap"><div class="contact-list" id="contact-list"></div><img class="contact-photo" id="contact-photo" alt="" hidden></div>
 </section>
 </main>
 <footer><a id="back-link" href="#home" hidden>Back</a><span id="footer-credit">Film writing & programming</span>

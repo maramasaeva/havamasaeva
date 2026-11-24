@@ -1,5 +1,5 @@
 // All text and links come from the files in the content/ folder. Edit those (or use the editor) — not this one.
-const pages = ['home', 'writing', 'programming', 'photography', 'about', 'contact'];
+const pages = ['home', 'writing', 'programming', 'photography', 'contact'];
 const $ = selector => document.querySelector(selector);
 
 function el(tag, props = {}, ...children) {
@@ -58,8 +58,9 @@ function renderWriting(items) {
   groupBy(items, 'outlet').forEach((entries, outlet) => {
     list.append(el('p', { class: 'group-label', text: outlet }));
     entries.forEach(item => {
-      const meta = [item.year, item.language].filter(Boolean).join(' · ');
-      list.append(el('a', { class: 'entry', href: item.url, ...external(item.url) },
+      const meta = [item.year, item.language, item.print ? 'Print' : ''].filter(Boolean).join(' · ');
+      const attrs = item.url ? { href: item.url, ...external(item.url) } : {};
+      list.append(el(item.url ? 'a' : 'div', { class: 'entry', ...attrs },
         el('h2', { text: item.title }),
         item.description && el('p', { text: item.description }),
         meta && el('p', { class: 'meta', text: meta })));
@@ -83,44 +84,52 @@ function renderProgramming(items, note) {
   if (note) list.append(el('p', { class: 'note', text: note }));
 }
 
-function renderAbout(about) {
-  $('#about-body').replaceChildren(...about.paragraphs.map(text => el('p', { text })), ...about.links.map(item => link(item.label, item.url)));
-}
-
 function renderContact(contact) {
   const items = [];
-  if (contact.email) items.push(link(contact.email_label || 'Send a message', `mailto:${contact.email}`));
+  if (contact.email) items.push(link(contact.email_label || 'send me an e-mail', `mailto:${contact.email}`));
   (contact.links || []).forEach(item => items.push(link(item.label, item.url)));
   $('#contact-list').replaceChildren(...items);
+  const photo = $('#contact-photo');
+  if (contact.image) {
+    photo.src = contact.image;
+    photo.alt = contact.image_alt || '';
+    photo.hidden = false;
+  }
 }
 
-let photos = [];
+let series = [];
+let seriesIndex = 0;
 let photoIndex = 0;
 function selectPhoto(index) {
-  if (!photos.length) return;
-  photoIndex = (index + photos.length) % photos.length;
-  const photo = photos[photoIndex];
+  const current = series[seriesIndex];
+  if (!current || !current.images.length) return;
+  const count = current.images.length;
+  photoIndex = (index + count) % count;
   const image = $('#photo-image');
-  image.src = photo.image;
-  image.alt = photo.alt || photo.title;
-  $('#photo-caption').textContent = photo.title;
-  $('#photo-count').textContent = `${photoIndex + 1} / ${photos.length}`;
-  $('#series-link').href = photo.url;
-  document.querySelectorAll('#series-list button').forEach((button, i) => {
-    button.classList.toggle('selected', i === photoIndex);
-    button.setAttribute('aria-pressed', String(i === photoIndex));
-  });
+  image.src = current.images[photoIndex];
+  image.alt = `${current.title}, photograph ${photoIndex + 1} of ${count}`;
+  $('#photo-caption').textContent = current.title;
+  $('#photo-count').textContent = `${photoIndex + 1} / ${count}`;
+  new Image().src = current.images[(photoIndex + 1) % count]; // preload the next one
 }
-function renderPhotography(series) {
-  photos = series;
-  const list = $('#series-list');
-  list.replaceChildren(...series.map((photo, i) => {
-    const button = el('button', { text: photo.title });
-    button.addEventListener('click', () => selectPhoto(i));
+function selectSeries(index) {
+  if (!series.length) return;
+  seriesIndex = (index + series.length) % series.length;
+  document.querySelectorAll('#series-list button').forEach((button, i) => {
+    button.classList.toggle('selected', i === seriesIndex);
+    button.setAttribute('aria-pressed', String(i === seriesIndex));
+  });
+  selectPhoto(0);
+}
+function renderPhotography(list) {
+  series = list.map(item => ({ ...item, images: item.images || (item.image ? [item.image] : []) }));
+  $('#series-list').replaceChildren(...series.map((item, i) => {
+    const button = el('button', { text: item.title });
+    button.addEventListener('click', () => selectSeries(i));
     return button;
   }));
-  const start = series.findIndex(photo => photo.id === 'observations');
-  selectPhoto(start >= 0 ? start : 0);
+  const start = series.findIndex(item => item.id === 'observations');
+  selectSeries(start >= 0 ? start : 0);
 }
 $('#previous-photo').addEventListener('click', () => selectPhoto(photoIndex - 1));
 $('#next-photo').addEventListener('click', () => selectPhoto(photoIndex + 1));
@@ -132,13 +141,12 @@ document.addEventListener('keydown', event => {
 });
 
 const loadJson = name => fetch(`content/${name}.json`, { cache: 'no-cache' }).then(response => { if (!response.ok) throw new Error(`${name}: ${response.status}`); return response.json(); });
-Promise.all(['home', 'writing', 'programming', 'photography', 'about', 'contact'].map(loadJson))
-  .then(([home, writing, programming, photography, about, contact]) => {
+Promise.all(['home', 'writing', 'programming', 'photography', 'contact'].map(loadJson))
+  .then(([home, writing, programming, photography, contact]) => {
     renderHome(home);
     renderWriting(writing.writing);
     renderProgramming(programming.programming, programming.programming_note);
     renderPhotography(photography.photography);
-    renderAbout(about);
     renderContact(contact);
   })
   .catch(error => {
