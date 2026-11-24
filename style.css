@@ -9,7 +9,7 @@
 html{font-size:15.5px}
 
 /* ---------- Base ---------- */
-:root{color-scheme:dark;--white:#f4f4f0;--muted:#a9a9a4;--soft:#e0e0db}
+:root{color-scheme:dark;--white:#f4f4f0;--muted:#a9a9a4;--soft:#e0e0db;--accent:#d9b98a;--tag:#8fb3a6;--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0}
 body{background:#080808;color:var(--white);font-family:var(--font);font-variant-numeric:lining-nums;font-weight:400;font-synthesis:none;line-height:1.3;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden}
@@ -54,16 +54,20 @@ main:focus{outline:0}
 /* ---------- Text pages (writing, programming, contact) ---------- */
 .text-view{padding:70px 12px 80px;overflow-y:auto;scrollbar-width:thin}
 .section-label{font-size:.85rem;font-weight:400;line-height:1.2;color:var(--muted);margin-bottom:26px;letter-spacing:.02em}
-.index-list{max-width:760px}
-.group-label{font-size:.85rem;color:var(--muted);margin:34px 0 14px;padding-top:0}
+.index-list{max-width:900px}
+/* A group (outlet or year) is a coloured heading with a hairline under it. */
+.group-label{font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:64px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .group-label:first-child{margin-top:0}
-.entry{display:block;width:fit-content;max-width:100%;margin-bottom:22px}
-.entry h2{font-size:1.35rem;font-weight:400;line-height:1.15}
-.entry p{font-size:.95rem;line-height:1.5;margin-top:3px;color:var(--soft);max-width:560px}
-.entry .meta{color:var(--muted);margin-top:2px;font-size:.8rem}
-a.entry:hover{text-decoration:none}
-a.entry:hover h2{text-decoration:underline;text-underline-offset:3px}
-.note{margin-top:34px;font-size:.8rem;color:var(--muted)}
+/* An entry: small facts (year, date, language) in the left column, the work on the right. */
+.entry{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:36px;align-items:baseline;width:100%;padding:26px 0;border-bottom:1px solid var(--line)}
+.entry h2{grid-column:2;grid-row:1;font-size:1.6rem;font-weight:400;line-height:1.2;color:var(--white)}
+.entry p{grid-column:2;font-size:1rem;line-height:1.6;margin-top:10px;color:var(--soft);max-width:600px}
+.entry .meta{grid-column:1;grid-row:1 / span 3;margin:0;font-size:.85rem;line-height:1.5;color:var(--tag);max-width:none}
+a.entry{transition:background .15s}
+a.entry:hover{text-decoration:none;background:rgba(255,255,255,.045)}
+a.entry:hover h2{color:var(--accent)}
+div.entry .meta{color:var(--muted)}
+.note{margin-top:40px;font-size:.85rem;line-height:1.5;color:var(--muted)}
 
 .contact-wrap{display:flex;align-items:flex-start;gap:90px}
 .contact-list{display:flex;flex-direction:column;gap:20px;align-items:start;font-size:1.35rem;line-height:1.15}
@@ -97,9 +101,12 @@ header{padding-top:12px}
 .home-caption{left:10px;right:auto;bottom:62px;text-align:left;font-size:.75rem;line-height:1.35}
 .home-caption .caption-link{font-size:.85rem;margin-top:5px}
 .text-view{padding-top:96px;padding-right:20px}
-.entry{margin-bottom:24px}
-.entry h2{font-size:1.25rem}
-.entry p{font-size:.9rem;max-width:340px}
+.group-label{margin-top:48px;font-size:.85rem}
+.entry{grid-template-columns:1fr;padding:20px 0}
+.entry h2,.entry p,.entry .meta{grid-column:1}
+.entry .meta{grid-row:1;margin-bottom:6px;font-size:.8rem}
+.entry h2{grid-row:2;font-size:1.35rem}
+.entry p{font-size:.95rem;max-width:none;margin-top:8px}
 .contact-wrap{flex-direction:column;gap:36px}
 .contact-list{font-size:1.25rem}
 .contact-photo{height:auto;width:min(260px,72%)}
