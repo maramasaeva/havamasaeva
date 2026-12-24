@@ -45,7 +45,7 @@ document.addEventListener('keydown', event => {
 
 /* ---------- Content ---------- */
 function renderHome(home) {
-  $('#home-description').replaceChildren(el('p', { text: home.line1 }), el('p', { text: home.line2 }));
+  $('#home-description').replaceChildren(...[home.line1, home.line2].filter(Boolean).map(text => el('p', { text })));
   if (home.image) $('#stage-image').src = home.image;
   const caption = $('#home-caption');
   caption.href = home.caption_link || '#programming';
