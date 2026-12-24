@@ -23,6 +23,18 @@ function groupBy(items, key) {
 }
 
 /* ---------- Pages ---------- */
+// Menu names, headings and footer come from content/site.json.
+const site = { name: 'Hava Masaeva', menu_writing: 'Writing', menu_programming: 'Programming', menu_photography: 'Photography', menu_contact: 'Contact', footer: 'Film writing & programming', photo_credit: 'Photography © Hava Masaeva', first_series: 'observations' };
+
+function applySite(data) {
+  Object.entries(data).forEach(([key, value]) => { if (value) site[key] = value; });
+  $('.home-link').textContent = site.name;
+  ['writing', 'programming', 'photography', 'contact'].forEach(page => {
+    $(`nav a[data-page="${page}"]`).textContent = site[`menu_${page}`];
+    $(`#${page}-title`).textContent = site[`menu_${page}`];
+  });
+}
+
 function showPage() {
   const requested = location.hash.slice(1);
   const page = pages.includes(requested) ? requested : 'home';
@@ -33,8 +45,8 @@ function showPage() {
     else item.removeAttribute('aria-current');
   });
   $('#back-link').hidden = page === 'home';
-  $('#footer-credit').textContent = page === 'photography' ? 'Photography © Hava Masaeva' : 'Film writing & programming';
-  document.title = page === 'home' ? 'Hava Masaeva — Film writing & programming' : `${page[0].toUpperCase() + page.slice(1)} — Hava Masaeva`;
+  $('#footer-credit').textContent = page === 'photography' ? site.photo_credit : site.footer;
+  document.title = page === 'home' ? `${site.name} — ${site.footer}` : `${site['menu_' + page]} — ${site.name}`;
   document.getElementById(page).scrollTop = 0;
 }
 window.addEventListener('hashchange', showPage);
@@ -139,7 +151,7 @@ function renderPhotography(list) {
     button.addEventListener('click', () => selectSeries(i));
     return button;
   }));
-  const start = series.findIndex(item => item.id === 'observations');
+  const start = series.findIndex(item => item.id === site.first_series);
   selectSeries(start >= 0 ? start : 0);
 }
 $('#previous-photo').addEventListener('click', () => selectPhoto(photoIndex - 1));
@@ -152,8 +164,10 @@ document.addEventListener('keydown', event => {
 });
 
 const loadJson = name => fetch(`content/${name}.json`, { cache: 'no-cache' }).then(response => { if (!response.ok) throw new Error(`${name}: ${response.status}`); return response.json(); });
-Promise.all(['home', 'writing', 'programming', 'photography', 'contact'].map(loadJson))
-  .then(([home, writing, programming, photography, contact]) => {
+Promise.all(['home', 'writing', 'programming', 'photography', 'contact', 'site'].map(loadJson))
+  .then(([home, writing, programming, photography, contact, siteData]) => {
+    applySite(siteData);
+    showPage();
     renderHome(home);
     renderWriting(writing.writing);
     $('#writing-note').textContent = writing.writing_note || '';

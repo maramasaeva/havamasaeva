@@ -1,12 +1,12 @@
-# Configuration for Pages CMS (https://pagescms.org): a simple web editor for content.json.
-# Hava logs in with GitHub, edits the forms below, presses Save, and the site updates by itself.
+# Configuration for Pages CMS (https://pagescms.org), the editor for the files in content/.
+# Invited editors sign in by email. Every save is published to the site.
 
 media:
   - name: images
     label: Images
     input: assets
     output: assets
-    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
 
 content:
   - name: writing
@@ -99,3 +99,18 @@ content:
       - { name: caption_subtitle, label: Caption (second line), type: string }
       - { name: caption_link_text, label: Caption link text, type: string }
       - { name: caption_link, label: Caption link, type: string }
+
+  - name: site
+    label: Menu, headings and footer
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: name, label: Name at the top, type: string }
+      - { name: menu_writing, label: Writing (menu and heading), type: string }
+      - { name: menu_programming, label: Programming (menu and heading), type: string }
+      - { name: menu_photography, label: Photography (menu and heading), type: string }
+      - { name: menu_contact, label: Contact (menu and heading), type: string }
+      - { name: footer, label: Line at the bottom, type: string }
+      - { name: photo_credit, label: Line at the bottom on Photography, type: string }
+      - { name: first_series, label: Photo series shown first (its short name), type: string }
