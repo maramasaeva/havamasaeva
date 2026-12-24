@@ -3,27 +3,20 @@
     {
       "outlet": "FILM Magazine",
       "title": "Pierre en de kunst van het ondergaan",
-      "description": "On Pierre by Jan Decorte",
+      "description": "On Pierre by Jan Decorte (1975). Programmed a screening of Pierre in June 2026 at Filmhuis Cavia to accompany the article.",
       "year": "2026",
       "language": "Dutch",
       "print": true,
-      "url": ""
+      "url": "",
+      "issue": "Issue 141"
     },
     {
-      "outlet": "Talking Shorts",
-      "title": "Endless Summer",
-      "description": "Interview with Nevena Desivojević on Bright Summer Days",
-      "year": "2025",
-      "language": "English",
-      "url": "https://talkingshorts.com/endless-summer/"
-    },
-    {
-      "outlet": "Talking Shorts",
-      "title": "Discomfort Made Visible",
-      "description": "Festival correspondence, FeKK Ljubljana Short Film Festival 2025",
-      "year": "2025",
-      "language": "English",
-      "url": "https://talkingshorts.com/fekk-correspondence-discomfort-made-visible/"
+      "outlet": "FilmFix Magazine",
+      "title": "All reviews",
+      "description": "",
+      "year": "",
+      "language": "",
+      "url": "https://www.filmfixmagazine.be/author/hava/"
     },
     {
       "outlet": "Rephrase",
@@ -45,7 +38,7 @@
       "outlet": "Rephrase",
       "title": "Vergeving en verlossing in Paris, Texas",
       "description": "On Wim Wenders’ Paris, Texas",
-      "year": "",
+      "year": "2024",
       "language": "Dutch",
       "url": "https://www.rephrasemag.com/film/vergeving-en-verlossing-in-paris-texas"
     },
@@ -58,12 +51,21 @@
       "url": "https://www.rephrasemag.com/film/metropolis-als-tijdloze-reflectie"
     },
     {
-      "outlet": "FilmFix Magazine",
-      "title": "All reviews",
-      "description": "",
-      "year": "",
-      "language": "",
-      "url": "https://www.filmfixmagazine.be/author/hava/"
+      "outlet": "Talking Shorts",
+      "title": "Endless Summer",
+      "description": "Interview with Nevena Desivojević on Bright Summer Days",
+      "year": "2025",
+      "language": "English",
+      "url": "https://talkingshorts.com/endless-summer/"
+    },
+    {
+      "outlet": "Talking Shorts",
+      "title": "Discomfort Made Visible",
+      "description": "Festival correspondence, FeKK Ljubljana Short Film Festival 2025",
+      "year": "2025",
+      "language": "English",
+      "url": "https://talkingshorts.com/fekk-correspondence-discomfort-made-visible/"
     }
-  ]
+  ],
+  "writing_note": "Hava Masaeva is an editor at Rephrase Magazine, FILM Magazine and Filmfestival Oostende, and a film journalist for FilmFix Magazine."
 }

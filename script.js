@@ -58,7 +58,7 @@ function renderWriting(items) {
   groupBy(items, 'outlet').forEach((entries, outlet) => {
     list.append(el('p', { class: 'group-label', text: outlet }));
     entries.forEach(item => {
-      const meta = [item.year, item.language, item.print ? 'Print' : ''].filter(Boolean).join(' · ');
+      const meta = [item.issue, item.year, item.language, item.print ? 'Print' : ''].filter(Boolean).join(' · ');
       const attrs = item.url ? { href: item.url, ...external(item.url) } : {};
       list.append(el(item.url ? 'a' : 'div', { class: 'entry', ...attrs },
         el('h2', { text: item.title }),
@@ -74,11 +74,22 @@ function renderProgramming(items, note) {
   groupBy(items, 'year').forEach((entries, year) => {
     if (year) list.append(el('p', { class: 'group-label', text: year }));
     entries.forEach(item => {
-      const attrs = item.url ? { href: item.url, ...external(item.url) } : {};
-      list.append(el(item.url ? 'a' : 'div', { class: 'entry', ...attrs },
-        el('h2', { text: item.title }),
+      // Links cannot be nested, so an entry with a press link only links its title.
+      const whole = item.url && !item.press_url;
+      const anchor = (text, url) => el('a', { href: url, ...external(url), text });
+      const title = el('h2', whole || !item.url ? { text: item.title } : {});
+      if (item.url && !whole) title.append(anchor(item.title, item.url));
+      let press = null;
+      if (item.press_url) {
+        press = el('p', { class: 'press' });
+        press.append(anchor(item.press_label || 'Press', item.press_url));
+      }
+      const attrs = whole ? { href: item.url, ...external(item.url) } : {};
+      list.append(el(whole ? 'a' : 'div', { class: 'entry', ...attrs },
+        title,
         item.date && el('p', { class: 'meta', text: item.date }),
-        item.description && el('p', { text: item.description })));
+        item.description && el('p', { text: item.description }),
+        press));
     });
   });
   if (note) list.append(el('p', { class: 'note', text: note }));
@@ -145,6 +156,8 @@ Promise.all(['home', 'writing', 'programming', 'photography', 'contact'].map(loa
   .then(([home, writing, programming, photography, contact]) => {
     renderHome(home);
     renderWriting(writing.writing);
+    $('#writing-note').textContent = writing.writing_note || '';
+    $('#writing-note').hidden = !writing.writing_note;
     renderProgramming(programming.programming, programming.programming_note);
     renderPhotography(photography.photography);
     renderContact(contact);

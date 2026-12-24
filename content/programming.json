@@ -2,23 +2,51 @@
   "programming": [
     {
       "year": "2026",
+      "date": "December 2026 – February 2027",
+      "title": "Three by Atom Egoyan",
+      "description": "Program consisting of three films by Armenian-Canadian filmmaker Atom Egoyan, focusing on his most enigmatic films: Calendar (1993), Speaking Parts (1989) and Exotica (1994). At Filmhuis Cavia, KASK cinema in Ghent and Cinema RITCS in Brussels.",
+      "url": "https://www.filmhuiscavia.nl/programma/atom-egoyan"
+    },
+    {
+      "year": "2026",
+      "date": "December 2026",
+      "title": "Collaboration with Sprouts Film Festival",
+      "description": "Screening of eco-short This Is Not Your Garden by Carlos Velandia (2025) and eco classic Clearcut by Ryszard Bugajski (1991).",
+      "url": "https://www.filmhuiscavia.nl/programma/december-2026#sprouts-film-festival"
+    },
+    {
+      "year": "2026",
+      "date": "November 2026",
+      "title": "Chronovisor",
+      "description": "Jack Auen and Kevin Walker, 2026.",
+      "url": ""
+    },
+    {
+      "year": "2026",
       "date": "October 2026",
       "title": "Picnic at Hanging Rock",
-      "description": "Guest selection and introduction for Schoolgirl, so confusing. A screening of Peter Weir’s Picnic at Hanging Rock (1975). Cinema ZED, Leuven.",
+      "description": "Guest programmer and introduction for Schoolgirl, so confusing. A screening of Peter Weir’s Picnic at Hanging Rock (1975). Cinema ZED, Leuven.",
       "url": "https://www.cinemazed.be/nl/film/picnic-hanging-rock"
     },
     {
       "year": "2026",
-      "date": "Special programme, March",
+      "date": "June 2026",
+      "title": "Pierre",
+      "description": "Jan Decorte, 1975. Programmed to accompany the article in FILM Magazine, issue 141.",
+      "url": ""
+    },
+    {
+      "year": "2026",
+      "date": "March",
       "title": "Into the night…",
-      "description": "Thematic programme with films taking place in one night, with films by Chantal Akerman, Louis Malle and Robina Rose.",
+      "description": "Thematic program with films taking place in one night, with films by Chantal Akerman, Louis Malle and Robina Rose.",
       "url": "https://www.filmhuiscavia.nl/programma/maart-2026#toute-nuit"
     },
     {
       "year": "2026",
       "date": "February 22",
       "title": "Lunacy and surrealism",
-      "description": "Programme with Tetsuo: The Iron Man (Shinya Tsukamoto) and The World Is My Idea (Alexander Wolfgang Smadja).",
+      "description": "Program with Tetsuo: The Iron Man (Shinya Tsukamoto) and The World Is My Idea (Alexander Wolfgang Smadja).",
       "url": "https://www.filmhuiscavia.nl/programma/februari-2026#dark-darker-darkest"
     },
     {
@@ -37,7 +65,7 @@
     },
     {
       "year": "2025",
-      "date": "Special programme, September–December",
+      "date": "September–December",
       "title": "North Caucasian Cinema",
       "description": "At Filmhuis Klappei in Antwerp and Filmhuis Cavia in Amsterdam, with films by Malika Musaeva, Tengiz Abuladze, Lana Gogoberidze and more.",
       "url": "https://filmhuiscavia.nl/over-cavia/archief/2025/december-2025/north-caucasian-cinema"
@@ -46,8 +74,10 @@
       "year": "2025",
       "date": "August 29",
       "title": "Man with a Movie Camera",
-      "description": "Dziga Vertov, 1929, with live music by Minute Made Music (Oscar-Jan Hoogland, Andy Moor, Uldis Vitols). Open-air screening for the festival Moons of Cavia. Also featured in Het Parool.",
-      "url": "https://filmhuiscavia.nl/over-cavia/archief/2025/moons-of-cavia-2025"
+      "description": "Dziga Vertov, 1929, with live music by Minute Made Music (Oscar-Jan Hoogland, Andy Moor, Uldis Vitols). Open-air screening for the festival Moons of Cavia.",
+      "url": "https://filmhuiscavia.nl/over-cavia/archief/2025/moons-of-cavia-2025",
+      "press_label": "Also featured in Het Parool",
+      "press_url": "https://www.parool.nl/ps/van-een-ode-aan-bubbling-in-studio-wieman-tot-dobberend-naar-klassieke-muziek-luisteren-in-het-flevoparkbad-deze-dingen-kun-je-dit-weekend-doen-in-amsterdam~b625d60f/"
     },
     {
       "year": "2025",
@@ -60,7 +90,7 @@
       "year": "2025",
       "date": "June 20",
       "title": "Memorial storytelling",
-      "description": "Programme with two personal documentaries by Ecuadorian filmmakers: Grandma’s Skirt (Jos Mauro Witteveen Villagómez, 2025) and Light Memories (Misha Vallejo Prut, 2024).",
+      "description": "Program with two personal documentaries by Ecuadorian filmmakers: Grandma’s Skirt (Jos Mauro Witteveen Villagómez, 2025) and Light Memories (Misha Vallejo Prut, 2024).",
       "url": "https://www.filmhuiscavia.nl/over-cavia/archief/2025/juni#retelling-memories"
     },
     {

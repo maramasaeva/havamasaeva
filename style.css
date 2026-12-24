@@ -62,13 +62,15 @@ main:focus{outline:0}
 .entry{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:36px;align-items:baseline;width:100%;padding:26px 0;border-bottom:1px solid var(--line)}
 .entry h2{grid-column:2;grid-row:1;font-size:1.6rem;font-weight:400;line-height:1.2;color:var(--white)}
 .entry p{grid-column:2;font-size:1rem;line-height:1.6;margin-top:10px;color:var(--soft);max-width:600px}
-.entry .meta{grid-column:1;grid-row:1 / span 3;margin:0;font-size:.85rem;line-height:1.5;color:var(--tag);max-width:none}
+.entry .meta{grid-column:1;grid-row:1 / span 3;margin:0;font-size:.85rem;line-height:1.5;color:var(--muted);max-width:none}
+.entry .press a{text-decoration:underline;text-underline-offset:3px}
 a.entry{transition:background .15s}
 a.entry:hover{text-decoration:none;background:rgba(255,255,255,.045)}
 a.entry:hover h2{color:var(--accent)}
-div.entry .meta{color:var(--muted)}
 .note{margin-top:40px;font-size:.85rem;line-height:1.5;color:var(--muted)}
 
+.writing-note{max-width:600px;margin:0 0 44px;font-size:1rem;line-height:1.6;color:var(--soft)}
+@media(min-width:1220px){.writing-note{position:absolute;top:122px;left:960px;right:24px;max-width:300px}}
 .contact-wrap{display:flex;align-items:flex-start;gap:90px}
 .contact-list{display:flex;flex-direction:column;gap:20px;align-items:start;font-size:1.35rem;line-height:1.15}
 .contact-photo{display:block;width:auto;height:calc(100vh - 200px);max-height:640px;max-width:100%;object-fit:contain}

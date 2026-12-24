@@ -25,9 +25,12 @@ content:
           - { name: title, label: Title, type: string, required: true }
           - { name: description, label: Short description, type: string }
           - { name: year, label: Year, type: string }
+          - { name: issue, label: Magazine issue (optional), type: string }
           - { name: language, label: Language, type: string, description: "English or Dutch" }
           - { name: print, label: Only in print (no link), type: boolean }
           - { name: url, label: Link to the text (leave empty for print-only), type: string }
+
+      - { name: writing_note, label: About your editor roles, type: text }
 
   - name: programming
     label: Programming
@@ -36,16 +39,18 @@ content:
     format: json
     fields:
       - name: programming
-        label: Programmes and screenings
+        label: Programs and screenings
         description: Newest at the top. Items with the same year are shown together under that year.
         type: object
         list: true
         fields:
           - { name: year, label: Year, type: string, required: true }
-          - { name: date, label: Date, type: string, description: "For example: February 22, or Special programme, March" }
+          - { name: date, label: Date, type: string, description: "For example: February 22, or September–December" }
           - { name: title, label: Title, type: string, required: true }
           - { name: description, label: Description, type: text }
           - { name: url, label: Link (optional), type: string }
+          - { name: press_label, label: Press mention (optional), type: string }
+          - { name: press_url, label: Press link (optional), type: string }
       - { name: programming_note, label: Note under the list, type: string }
 
   - name: photography
