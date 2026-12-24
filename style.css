@@ -89,9 +89,7 @@ a.entry:hover h2{color:var(--accent)}
 /* ---------- Footer ---------- */
 footer{position:fixed;left:0;right:0;bottom:0;padding:26px 12px 9px 10px;display:flex;align-items:baseline;gap:20px;font-size:1rem;line-height:1;z-index:3;text-shadow:0 1px 6px #0007}
 #footer-credit{font-size:.8rem}
-#draft-mark{margin-left:auto;font-size:.75rem;opacity:.65}
 body[data-view="home"] #footer-credit{display:none}
-body[data-view="photography"] #draft-mark{display:none}
 body[data-view="writing"] footer,body[data-view="programming"] footer,body[data-view="contact"] footer{background:linear-gradient(transparent,#000 55%)}
 @media(min-width:1800px){html{zoom:1.12}}
 @media(max-width:700px){
